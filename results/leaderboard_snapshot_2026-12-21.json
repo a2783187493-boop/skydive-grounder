@@ -1,0 +1,111 @@
+{
+ "snapshot": "2026-12-21 ~05:3xZ (rescan r19)",
+ "sources": {
+  "screenspot_pro_official": "raw 459,540 B / 101 rows / sha256 prefix 2b0453fe6e42 (leaderboard last modified 2026-12-04)",
+  "screenspot_v2_official": "raw 19,765 B / 31 rows / sha256 prefix aed5956451d9"
+ },
+ "screenspot_pro_full_rows": [
+  {
+   "model": "DVB-Fovea v2 (cascade 8B+27B+3B)",
+   "params": "cascade",
+   "value": 80.52
+  },
+  {
+   "model": "GAMA-27B-LoRA (Zoom50)",
+   "params": "27B",
+   "value": 78.05
+  },
+  {
+   "model": "HuzzleWorld-3B (Zoom)",
+   "params": "3B",
+   "closed": true,
+   "value": 72.42
+  },
+  {
+   "model": "GAMA-27B-LoRA (single)",
+   "params": "27B",
+   "value": 71.73
+  },
+  {
+   "model": "HuzzleWorld-2B (Zoom)",
+   "params": "2B",
+   "closed": true,
+   "value": 70.84
+  },
+  {
+   "model": "UI-Venus-1.5-2B + skydive recipe (ours)",
+   "params": "2B",
+   "ours": true,
+   "value": 67.68
+  },
+  {
+   "model": "HuzzleWorld-1B (Zoom)",
+   "params": "1B",
+   "closed": true,
+   "value": 63.5
+  },
+  {
+   "model": "MAI-UI-2B (Zoom)",
+   "params": "2B",
+   "value": 62.81
+  },
+  {
+   "model": "Solfan 0.8B + sys prompt, gated zoom (ours)",
+   "params": "0.8B",
+   "ours": true,
+   "value": 61.23
+  },
+  {
+   "model": "GUI-AIMA-3B (single)",
+   "params": "3B",
+   "value": 59.58
+  },
+  {
+   "model": "UI-Venus-1.5-2B (official base)",
+   "params": "2B",
+   "value": 57.75
+  },
+  {
+   "model": "UI-TARS-2B-SFT",
+   "params": "2B",
+   "value": 27.7
+  }
+ ],
+ "screenspot_v2_full_rows": [
+  {
+   "model": "UI-Venus-72B",
+   "value": 95.28
+  },
+  {
+   "model": "duvo-eye-1",
+   "value": 95.05
+  },
+  {
+   "model": "Holo2-30B-A3B",
+   "value": 94.89
+  },
+  {
+   "model": "UI-Venus-1.5-2B + skydive recipe (ours)",
+   "params": "2B",
+   "ours": true,
+   "value": 93.95
+  },
+  {
+   "model": "HuzzleWorld-3B (Zoom)",
+   "params": "3B",
+   "closed": true,
+   "value": 93.4
+  },
+  {
+   "model": "Holo1.5-3B (best open <=3B official row)",
+   "params": "3B",
+   "value": 91.66
+  },
+  {
+   "model": "ZonUI-3B",
+   "params": "3B",
+   "value": 86.56
+  }
+ ],
+ "note": "Official leaderboard rows as captured by our automated frontier rescan; values are as published by the board (not re-verified by us). 'ours' rows are self-reported full-split evals, not submitted to the official board."
+}

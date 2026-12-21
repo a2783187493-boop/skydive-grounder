@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="624" viewBox="0 0 1000 624" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="recipe-title recipe-desc">
+  <title id="recipe-title">The skydive recipe — two passes, one confidence gate, one retry</title>
+  <desc id="recipe-desc">Four-step horizontal flow. Input: screenshot plus instruction. Step 1 Full-image pass: UI-Venus official prompt, greedy decode, returns xy1 and lp1. Step 2 Zoom pass: crop 0.40 times W by 0.40 times H centered on xy1, upscale back to W by H, same prompt, returns xy2 and lp2. Step 3 Winner-stays: accept xy2 only if lp2 minus lp1 is greater than minus 0.10, otherwise keep xy1. Step 4 Refusal-retry: if the answer is infeasible or [-1,-1], re-ask once with the prompt “The target is visible in the image. …”. Output: final click point.</desc>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,3 L0,6 z" fill="#1a1a1a"/>
+    </marker>
+    <marker id="ar-soft" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,3 L0,6 z" fill="#64748b"/>
+    </marker>
+    <clipPath id="mock-clip">
+      <rect x="281" y="244" width="195" height="96" rx="6"/>
+    </clipPath>
+    <g id="mock">
+      <rect x="0" y="0" width="195" height="96" rx="6" fill="#fbfcfe" stroke="#b3c2d2" stroke-width="1.1"/>
+      <path d="M0 6 a6 6 0 0 1 6-6 h183 a6 6 0 0 1 6 6 v10 H0 z" fill="#e9eff5"/>
+      <line x1="0" y1="16" x2="195" y2="16" stroke="#d5dfe9" stroke-width="1"/>
+      <circle cx="9" cy="8" r="1.7" fill="#b6c4d3"/>
+      <circle cx="14" cy="8" r="1.7" fill="#b6c4d3"/>
+      <circle cx="19" cy="8" r="1.7" fill="#b6c4d3"/>
+      <rect x="30" y="5.5" width="44" height="4" rx="2" fill="#c8d4e1"/>
+      <rect x="1" y="17" width="33" height="78" fill="#f1f5f9"/>
+      <line x1="34" y1="17" x2="34" y2="95" stroke="#dce5ee" stroke-width="1"/>
+      <rect x="8" y="26" width="18" height="4" rx="2" fill="#c9d5e2"/>
+      <rect x="8" y="36" width="14" height="4" rx="2" fill="#d6e0ea"/>
+      <rect x="8" y="46" width="17" height="4" rx="2" fill="#c9d5e2"/>
+      <rect x="8" y="56" width="12" height="4" rx="2" fill="#d6e0ea"/>
+      <rect x="44" y="24" width="46" height="5" rx="2" fill="#cbd6e2"/>
+      <rect x="44" y="33" width="32" height="3.5" rx="1.75" fill="#e0e8f0"/>
+      <rect x="44" y="44" width="46" height="4" rx="2" fill="#dde6ef"/>
+      <rect x="44" y="52" width="32" height="4" rx="2" fill="#e8eef4"/>
+      <rect x="107" y="42" width="44" height="18" rx="4" fill="#d6e9ff" stroke="#6aa6ef" stroke-width="1.1"/>
+      <text x="112" y="54.2" font-size="7.9" font-weight="700" fill="#1a1a1a">Export</text>
+      <rect x="44" y="69" width="65" height="20" rx="3" fill="#f4f7fa" stroke="#e0e8f0" stroke-width="1"/>
+      <rect x="50" y="76" width="32" height="3.5" rx="1.75" fill="#d6e0ea"/>
+      <rect x="50" y="82" width="22" height="3.5" rx="1.75" fill="#e6edf4"/>
+      <rect x="117" y="69" width="68" height="20" rx="3" fill="#f4f7fa" stroke="#e0e8f0" stroke-width="1"/>
+      <rect x="124" y="76" width="36" height="3.5" rx="1.75" fill="#d6e0ea"/>
+      <rect x="124" y="82" width="24" height="3.5" rx="1.75" fill="#e6edf4"/>
+    </g>
+  </defs>
+
+  <rect width="1000" height="624" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="24" y="42" font-size="22" font-weight="700" fill="#1a1a1a">The skydive recipe — two passes, one confidence gate, one retry</text>
+  <text x="24" y="66" font-size="12.2" font-weight="400" fill="#1a1a1a">Training-free · UI-Venus-1.5-2B official prompt, greedy decoding, 0–1000 coords · +8.92 pp on ScreenSpot-Pro full (58.76 → 67.68)</text>
+
+  <!-- Input node -->
+  <rect x="24" y="86" width="320" height="64" rx="11" fill="#f6f9fd" stroke="#cfdbe8" stroke-width="1.2"/>
+  <rect x="38" y="96" width="72" height="44" rx="5" fill="#fbfcfe" stroke="#a9b9ca" stroke-width="1"/>
+  <path d="M38 101 a5 5 0 0 1 5-5 h62 a5 5 0 0 1 5 5 v5 H38 z" fill="#e7eef5"/>
+  <circle cx="44.5" cy="100.5" r="1.2" fill="#b6c4d3"/>
+  <circle cx="48.5" cy="100.5" r="1.2" fill="#b6c4d3"/>
+  <circle cx="52.5" cy="100.5" r="1.2" fill="#b6c4d3"/>
+  <rect x="39" y="106" width="13" height="33" fill="#f0f4f8"/>
+  <line x1="52" y1="106" x2="52" y2="139" stroke="#dce5ee" stroke-width="1"/>
+  <rect x="57" y="110" width="24" height="3" rx="1.5" fill="#d7e2ed"/>
+  <rect x="57" y="116" width="17" height="3" rx="1.5" fill="#e6edf4"/>
+  <rect x="57" y="125" width="22" height="10" rx="2" fill="#edf3f9" stroke="#e0e9f1"/>
+  <rect x="82" y="125" width="21" height="10" rx="2" fill="#edf3f9" stroke="#e0e9f1"/>
+  <rect x="84" y="112" width="20" height="9" rx="2" fill="#d6e9ff" stroke="#6aa6ef" stroke-width="0.9"/>
+  <text x="122" y="105" font-size="9.4" font-weight="700" letter-spacing="0.3" fill="#1a1a1a">INPUT · screenshot + instruction</text>
+  <text x="122" y="123" font-size="12.5" font-weight="700" fill="#1a1a1a">“Click the Export button”</text>
+  <text x="122" y="139" font-size="9.4" font-weight="400" fill="#1a1a1a">full screen (W, H) · 0–1000 coords</text>
+  <line x1="135.5" y1="150" x2="135.5" y2="171" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <!-- Result callout -->
+  <rect x="664" y="86" width="312" height="64" rx="11" fill="#f3faf5" stroke="#bfe0cc" stroke-width="1.2"/>
+  <text x="680" y="105" font-size="9.4" font-weight="700" letter-spacing="0.4" fill="#1a1a1a">RESULT · SCREENSPOT-PRO FULL</text>
+  <text x="680" y="124" font-size="13.5" font-weight="700" fill="#1a1a1a">58.76 → 67.68%  (+8.92 pp)</text>
+  <text x="680" y="140" font-size="9.4" font-weight="400" fill="#1a1a1a">n = 1,581 · single pass → full recipe</text>
+
+  <!-- Step 1 card -->
+  <rect x="24" y="176" width="223" height="310" rx="12" fill="#ffffff" stroke="#d5dfea" stroke-width="1.2"/>
+  <circle cx="48" cy="203" r="12" fill="#e9f3fe" stroke="#8fbfef" stroke-width="1.2"/>
+  <text x="48" y="207.3" font-size="12" font-weight="700" text-anchor="middle" fill="#1a1a1a">1</text>
+  <text x="67" y="208.5" font-size="14" font-weight="700" fill="#1a1a1a">Full-image pass</text>
+  <text x="38" y="229" font-size="10" font-weight="400" fill="#1a1a1a">Look once at the whole screen</text>
+  <line x1="38" y1="238" x2="233" y2="238" stroke="#e9eef4" stroke-width="1"/>
+
+  <use href="#mock" xlink:href="#mock" transform="translate(38,244)"/>
+  <circle cx="184" cy="295" r="6.5" fill="none" stroke="#e07b39" stroke-width="1.2" opacity="0.4"/>
+  <circle cx="184" cy="295" r="4.8" fill="#e07b39" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="42" cy="356.2" r="3.2" fill="#e07b39"/>
+  <text x="49" y="359.5" font-size="9.3" font-weight="400" fill="#1a1a1a">xy1 from pass 1 · full screenshot</text>
+
+  <text x="38" y="375" font-size="10.4" font-weight="400" fill="#1a1a1a">• UI-Venus official prompt</text>
+  <text x="38" y="392" font-size="10.4" font-weight="400" fill="#1a1a1a">• Greedy decode, full image</text>
+  <text x="38" y="409" font-size="10.4" font-weight="400" fill="#1a1a1a">• Output: xy1 + confidence lp1</text>
+  <text x="38" y="426" font-size="10.4" font-weight="400" fill="#1a1a1a">  lp1 = mean token log-prob</text>
+  <text x="38" y="443" font-size="10.4" font-weight="400" fill="#1a1a1a">  (higher = more confident)</text>
+  <text x="38" y="460" font-size="10.4" font-weight="400" fill="#1a1a1a">→ xy1 becomes the zoom center</text>
+
+  <!-- Step 2 card -->
+  <rect x="267" y="176" width="223" height="310" rx="12" fill="#ffffff" stroke="#d5dfea" stroke-width="1.2"/>
+  <circle cx="291" cy="203" r="12" fill="#e9f3fe" stroke="#8fbfef" stroke-width="1.2"/>
+  <text x="291" y="207.3" font-size="12" font-weight="700" text-anchor="middle" fill="#1a1a1a">2</text>
+  <text x="310" y="208.5" font-size="14" font-weight="700" fill="#1a1a1a">Zoom pass</text>
+  <text x="281" y="229" font-size="10" font-weight="400" fill="#1a1a1a">Look closer around xy1</text>
+  <line x1="281" y1="238" x2="476" y2="238" stroke="#e9eef4" stroke-width="1"/>
+
+  <use href="#mock" xlink:href="#mock" transform="translate(281,244)"/>
+  <g clip-path="url(#mock-clip)">
+    <rect x="281" y="244" width="195" height="31.8" fill="#ffffff" opacity="0.58"/>
+    <rect x="281" y="314.2" width="195" height="25.8" fill="#ffffff" opacity="0.58"/>
+    <rect x="281" y="275.8" width="107" height="38.4" fill="#ffffff" opacity="0.58"/>
+    <rect x="466" y="275.8" width="10" height="38.4" fill="#ffffff" opacity="0.58"/>
+  </g>
+  <rect x="388" y="275.8" width="78" height="38.4" rx="2" fill="none" stroke="#257de0" stroke-width="2"/>
+  <rect x="385.5" y="273.3" width="5" height="5" rx="1" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <rect x="463.5" y="273.3" width="5" height="5" rx="1" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <rect x="385.5" y="311.7" width="5" height="5" rx="1" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <rect x="463.5" y="311.7" width="5" height="5" rx="1" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <circle cx="427" cy="295" r="6.5" fill="none" stroke="#e07b39" stroke-width="1.2" opacity="0.4"/>
+  <circle cx="427" cy="295" r="4.8" fill="#e07b39" stroke="#ffffff" stroke-width="2"/>
+  <rect x="281" y="355.5" width="9" height="7" rx="1" fill="#eaf4ff" stroke="#257de0" stroke-width="1.1"/>
+  <text x="295" y="359.5" font-size="9.3" font-weight="400" fill="#1a1a1a">0.40×W × 0.40×H crop → upscale</text>
+
+  <text x="281" y="375" font-size="10.4" font-weight="400" fill="#1a1a1a">• Crop 0.40×W × 0.40×H</text>
+  <text x="281" y="392" font-size="10.4" font-weight="400" fill="#1a1a1a">  centered on xy1 (clamped)</text>
+  <text x="281" y="409" font-size="10.4" font-weight="400" fill="#1a1a1a">• Upscale to (W, H), LANCZOS</text>
+  <text x="281" y="426" font-size="10.4" font-weight="400" fill="#1a1a1a">• Same prompt → xy2 + lp2</text>
+  <text x="281" y="443" font-size="10.4" font-weight="400" fill="#1a1a1a">• Map local point → global</text>
+  <text x="281" y="460" font-size="10.4" font-weight="400" fill="#1a1a1a">→ pass 2 is scored against pass 1</text>
+
+  <!-- Step 3 card -->
+  <rect x="510" y="176" width="223" height="310" rx="12" fill="#ffffff" stroke="#d5dfea" stroke-width="1.2"/>
+  <circle cx="534" cy="203" r="12" fill="#e9f3fe" stroke="#8fbfef" stroke-width="1.2"/>
+  <text x="534" y="207.3" font-size="12" font-weight="700" text-anchor="middle" fill="#1a1a1a">3</text>
+  <text x="553" y="208.5" font-size="14" font-weight="700" fill="#1a1a1a">Winner-stays</text>
+  <text x="524" y="229" font-size="10" font-weight="400" fill="#1a1a1a">Accept zoom only if confidence holds</text>
+  <line x1="524" y1="238" x2="719" y2="238" stroke="#e9eef4" stroke-width="1"/>
+
+  <rect x="524" y="246" width="195" height="42" rx="8" fill="#f4f8fe" stroke="#cfe0f5" stroke-width="1.1"/>
+  <text x="621.5" y="272.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15.5" font-weight="700" text-anchor="middle" fill="#1a1a1a">lp2 − lp1 &gt; −0.10</text>
+  <rect x="524" y="300" width="92" height="27" rx="7" fill="#eaf7ef" stroke="#a7d7b9" stroke-width="1.1"/>
+  <text x="570" y="317.5" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1a1a1a">→ use xy2</text>
+  <rect x="620" y="300" width="99" height="27" rx="7" fill="#f2f5f9" stroke="#d5dde7" stroke-width="1.1"/>
+  <text x="669.5" y="317.5" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1a1a1a">else keep xy1</text>
+
+  <text x="524" y="375" font-size="10.4" font-weight="400" fill="#1a1a1a">• Compare lp2 against lp1</text>
+  <text x="524" y="392" font-size="10.4" font-weight="400" fill="#1a1a1a">• Adopt xy2 only if lp2 − lp1</text>
+  <text x="524" y="409" font-size="10.4" font-weight="400" fill="#1a1a1a">  &gt; −0.10; otherwise keep xy1</text>
+  <text x="524" y="426" font-size="10.4" font-weight="400" fill="#1a1a1a">• lp = mean token log-prob</text>
+  <text x="524" y="443" font-size="10.4" font-weight="400" fill="#1a1a1a">• No extra model call: both lp</text>
+  <text x="524" y="460" font-size="10.4" font-weight="400" fill="#1a1a1a">  values come from the two passes</text>
+
+  <!-- Step 4 card -->
+  <rect x="753" y="176" width="223" height="310" rx="12" fill="#ffffff" stroke="#d5dfea" stroke-width="1.2"/>
+  <circle cx="777" cy="203" r="12" fill="#e9f3fe" stroke="#8fbfef" stroke-width="1.2"/>
+  <text x="777" y="207.3" font-size="12" font-weight="700" text-anchor="middle" fill="#1a1a1a">4</text>
+  <text x="796" y="208.5" font-size="14" font-weight="700" fill="#1a1a1a">Refusal-retry</text>
+  <text x="767" y="229" font-size="10" font-weight="400" fill="#1a1a1a">One more ask if the model refuses</text>
+  <line x1="767" y1="238" x2="962" y2="238" stroke="#e9eef4" stroke-width="1"/>
+
+  <rect x="767" y="246" width="195" height="36" rx="8" fill="#f8fafc" stroke="#d8e0ea" stroke-width="1.1"/>
+  <text x="779" y="260" font-size="8.8" font-weight="700" letter-spacing="0.4" fill="#1a1a1a">IF ANSWER IS</text>
+  <text x="779" y="275" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#1a1a1a">infeasible / [−1,−1]</text>
+  <line x1="864.5" y1="282" x2="864.5" y2="291" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar-soft)"/>
+  <rect x="767" y="294" width="195" height="50" rx="8" fill="#eef6ff" stroke="#bfd9f6" stroke-width="1.1"/>
+  <text x="779" y="310" font-size="8.8" font-weight="700" letter-spacing="0.4" fill="#1a1a1a">RE-ASK ONCE WITH</text>
+  <text x="779" y="325" font-size="10.4" font-weight="700" fill="#1a1a1a">“The target is visible</text>
+  <text x="779" y="339" font-size="10.4" font-weight="700" fill="#1a1a1a">in the image. …”</text>
+
+  <text x="767" y="375" font-size="10.4" font-weight="400" fill="#1a1a1a">• Trigger: infeasible or [−1,−1]</text>
+  <text x="767" y="392" font-size="10.4" font-weight="400" fill="#1a1a1a">• Re-ask once with the force prompt</text>
+  <text x="767" y="409" font-size="10.4" font-weight="400" fill="#1a1a1a">  above; accept the new point</text>
+  <text x="767" y="426" font-size="10.4" font-weight="400" fill="#1a1a1a">• Otherwise keep the first answer</text>
+  <text x="767" y="443" font-size="10.4" font-weight="400" fill="#1a1a1a">→ resolved click point</text>
+  <text x="767" y="460" font-size="10.4" font-weight="400" fill="#1a1a1a">  (x, y) in screen pixels</text>
+
+  <!-- Arrows between step cards -->
+  <line x1="249" y1="318" x2="264" y2="318" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#ar)"/>
+  <line x1="492" y1="318" x2="507" y2="318" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#ar)"/>
+  <line x1="735" y1="318" x2="750" y2="318" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <!-- Output node -->
+  <line x1="864.5" y1="486" x2="864.5" y2="502" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#ar)"/>
+  <rect x="753" y="506" width="223" height="54" rx="11" fill="#eaf4ff" stroke="#257de0" stroke-width="1.4"/>
+  <text x="767" y="525" font-size="9.4" font-weight="700" letter-spacing="0.5" fill="#1a1a1a">OUTPUT · CLICK POINT</text>
+  <text x="767" y="543" font-size="12.4" font-weight="700" fill="#1a1a1a">final (x, y) → screen pixels</text>
+
+  <!-- Footnotes -->
+  <text x="24" y="586" font-size="10.4" font-weight="400" fill="#1a1a1a">SS-Pro full (n=1,581): single pass 58.76 → full recipe 67.68 (+8.92 pp). Thresholds were tuned in-sample; zoom adds a second forward pass (≈2× test-time cost).</text>
+  <text x="24" y="603" font-size="10.4" font-weight="400" fill="#1a1a1a">SSv2 full (n=1,272): pass 1 + refusal-retry only (no zoom), 93.40 → 93.95. Self-reported; not verified by the official leaderboard.</text>
+</svg>

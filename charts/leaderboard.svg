@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="786" viewBox="0 0 1000 786" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="lb-title lb-desc">
+  <title id="lb-title">GUI grounding leaderboards — a 2B open recipe at the top of the ≤3B class</title>
+  <desc id="lb-desc">Two-panel horizontal bar chart. Left: ScreenSpot-Pro full, 1,581 tasks. Right: ScreenSpot-v2 full, 1,272 tasks. Our UI-Venus-1.5-2B plus recipe scores 67.68 and 93.95, highlighted in blue; our Solfan 0.8B plus sys prompt scores 61.23 on ScreenSpot-Pro, highlighted in green. Other open rows are gray-blue; closed-weight rows are light orange and marked (closed).</desc>
+
+  <rect width="1000" height="786" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="24" y="42" font-size="22" font-weight="700" fill="#1a1a1a">GUI grounding leaderboards — a 2B open recipe at the top of the ≤3B class</text>
+  <text x="24" y="66" font-size="12.2" font-weight="400" fill="#1a1a1a">self-reported · official board snapshot 2026-12-21 · full splits (1,581 / 1,272) · accuracy (%), higher is better</text>
+
+  <!-- Legend -->
+  <rect x="24" y="85" width="12" height="12" rx="2.5" fill="#257de0"/>
+  <text x="42" y="95.8" font-size="11.5" font-weight="600" fill="#1a1a1a">ours — new recipe</text>
+  <rect x="166" y="85" width="12" height="12" rx="2.5" fill="#008a17"/>
+  <text x="184" y="95.8" font-size="11.5" font-weight="600" fill="#1a1a1a">ours — Solfan 0.8B</text>
+  <rect x="316" y="85" width="12" height="12" rx="2.5" fill="#8a9bb0"/>
+  <text x="334" y="95.8" font-size="11.5" font-weight="400" fill="#1a1a1a">other open weights</text>
+  <rect x="468" y="85" width="12" height="12" rx="2.5" fill="#e89a55"/>
+  <text x="486" y="95.8" font-size="11.5" font-weight="400" fill="#1a1a1a">closed weights</text>
+  <text x="976" y="95.8" font-size="11" font-weight="400" text-anchor="end" fill="#1a1a1a">★ = our row · all rows open unless marked (closed)</text>
+  <line x1="24" y1="114" x2="976" y2="114" stroke="#e2e7ee" stroke-width="1"/>
+  <line x1="500" y1="128" x2="500" y2="712" stroke="#e6ebf1" stroke-width="1"/>
+
+  <!-- Left panel: ScreenSpot-Pro -->
+  <text x="24" y="143" font-size="17.5" font-weight="700" fill="#1a1a1a">ScreenSpot-Pro</text>
+  <text x="24" y="161.5" font-size="11.5" font-weight="400" fill="#1a1a1a">full split · n = 1,581 · mixed model sizes</text>
+  <line x1="24" y1="171" x2="486" y2="171" stroke="#dfe5ec" stroke-width="1"/>
+
+  <!-- Left gridlines and axis -->
+  <line x1="257.6" y1="176" x2="257.6" y2="690" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="303.2" y1="176" x2="303.2" y2="690" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="348.8" y1="176" x2="348.8" y2="690" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="394.4" y1="176" x2="394.4" y2="690" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="440" y1="176" x2="440" y2="690" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="212" y1="176" x2="212" y2="690" stroke="#c6d0db" stroke-width="1.2"/>
+  <text x="212" y="704" font-size="10" text-anchor="middle" fill="#1a1a1a">0</text>
+  <text x="257.6" y="704" font-size="10" text-anchor="middle" fill="#1a1a1a">20</text>
+  <text x="303.2" y="704" font-size="10" text-anchor="middle" fill="#1a1a1a">40</text>
+  <text x="348.8" y="704" font-size="10" text-anchor="middle" fill="#1a1a1a">60</text>
+  <text x="394.4" y="704" font-size="10" text-anchor="middle" fill="#1a1a1a">80</text>
+  <text x="440" y="704" font-size="10" text-anchor="middle" fill="#1a1a1a">100</text>
+
+  <!-- Left highlights (ours) -->
+  <rect x="18" y="394" width="474" height="38" rx="8" fill="#edf6ff"/>
+  <rect x="19" y="397" width="3" height="32" rx="1.5" fill="#257de0"/>
+  <rect x="18" y="520" width="474" height="38" rx="8" fill="#ecf8f0"/>
+  <rect x="19" y="523" width="3" height="32" rx="1.5" fill="#008a17"/>
+
+  <!-- Left rows -->
+  <g>
+    <title>DVB-Fovea v2 cascade — 80.52% (open)</title>
+    <text x="24" y="201.5" font-size="11.3" font-weight="500" fill="#1a1a1a">DVB-Fovea v2 cascade</text>
+    <text x="24" y="214.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 8B+27B+3B cascade</text>
+    <path d="M212 194 H391.59 Q395.59 194 395.59 198 V208 Q395.59 212 391.59 212 H212 Z" fill="#8a9bb0"/>
+    <text x="401.59" y="207" font-size="11.6" font-weight="600" fill="#1a1a1a">80.52</text>
+  </g>
+  <g>
+    <title>GAMA-27B-LoRA Zoom50 — 78.05% (open)</title>
+    <text x="24" y="243.5" font-size="11.3" font-weight="500" fill="#1a1a1a">GAMA-27B-LoRA Zoom50</text>
+    <text x="24" y="256.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 27B LoRA · Zoom50</text>
+    <path d="M212 236 H385.95 Q389.95 236 389.95 240 V250 Q389.95 254 385.95 254 H212 Z" fill="#8a9bb0"/>
+    <text x="395.95" y="249" font-size="11.6" font-weight="600" fill="#1a1a1a">78.05</text>
+  </g>
+  <g>
+    <title>HuzzleWorld-3B Zoom — 72.42% (closed weights)</title>
+    <text x="24" y="285.5" font-size="11.3" font-weight="500" fill="#1a1a1a">HuzzleWorld-3B Zoom (closed)</text>
+    <text x="24" y="298.5" font-size="9.7" font-weight="400" fill="#1a1a1a">closed weights · 3B</text>
+    <path d="M212 278 H373.12 Q377.12 278 377.12 282 V292 Q377.12 296 373.12 296 H212 Z" fill="#e89a55"/>
+    <text x="383.12" y="291" font-size="11.6" font-weight="600" fill="#1a1a1a">72.42</text>
+  </g>
+  <g>
+    <title>GAMA-27B-LoRA single — 71.73% (open)</title>
+    <text x="24" y="327.5" font-size="11.3" font-weight="500" fill="#1a1a1a">GAMA-27B-LoRA single</text>
+    <text x="24" y="340.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 27B LoRA · single pass</text>
+    <path d="M212 320 H371.54 Q375.54 320 375.54 324 V334 Q375.54 338 371.54 338 H212 Z" fill="#8a9bb0"/>
+    <text x="381.54" y="333" font-size="11.6" font-weight="600" fill="#1a1a1a">71.73</text>
+  </g>
+  <g>
+    <title>HuzzleWorld-2B Zoom — 70.84% (closed weights)</title>
+    <text x="24" y="369.5" font-size="11.3" font-weight="500" fill="#1a1a1a">HuzzleWorld-2B Zoom (closed)</text>
+    <text x="24" y="382.5" font-size="9.7" font-weight="400" fill="#1a1a1a">closed weights · 2B</text>
+    <path d="M212 362 H369.52 Q373.52 362 373.52 366 V376 Q373.52 380 369.52 380 H212 Z" fill="#e89a55"/>
+    <text x="379.52" y="375" font-size="11.6" font-weight="600" fill="#1a1a1a">70.84</text>
+  </g>
+  <g>
+    <title>★ UI-Venus-1.5-2B + recipe — 67.68% (ours, open weights)</title>
+    <text x="24" y="411.5" font-size="11.3" font-weight="700" fill="#1a1a1a">★ UI-Venus-1.5-2B + recipe</text>
+    <text x="24" y="424.5" font-size="9.7" font-weight="700" fill="#1a1a1a">OURS — 2B open · 2× test-time cost</text>
+    <path d="M212 404 H362.31 Q366.31 404 366.31 408 V418 Q366.31 422 362.31 422 H212 Z" fill="#257de0"/>
+    <text x="372.31" y="417" font-size="12" font-weight="700" fill="#1a1a1a">67.68</text>
+  </g>
+  <g>
+    <title>HuzzleWorld-1B Zoom — 63.50% (closed weights)</title>
+    <text x="24" y="453.5" font-size="11.3" font-weight="500" fill="#1a1a1a">HuzzleWorld-1B Zoom (closed)</text>
+    <text x="24" y="466.5" font-size="9.7" font-weight="400" fill="#1a1a1a">closed weights · 1B</text>
+    <path d="M212 446 H352.78 Q356.78 446 356.78 450 V460 Q356.78 464 352.78 464 H212 Z" fill="#e89a55"/>
+    <text x="362.78" y="459" font-size="11.6" font-weight="600" fill="#1a1a1a">63.50</text>
+  </g>
+  <g>
+    <title>MAI-UI-2B (Zoom) — 62.81% (open; best prior open ≤3B row)</title>
+    <text x="24" y="495.5" font-size="11.3" font-weight="500" fill="#1a1a1a">MAI-UI-2B (Zoom)</text>
+    <text x="24" y="508.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 2B · best prior open ≤3B</text>
+    <path d="M212 488 H351.21 Q355.21 488 355.21 492 V502 Q355.21 506 351.21 506 H212 Z" fill="#8a9bb0"/>
+    <text x="361.21" y="501" font-size="11.6" font-weight="600" fill="#1a1a1a">62.81</text>
+  </g>
+  <g>
+    <title>★ Solfan 0.8B + sys prompt — 61.23% (ours, open weights)</title>
+    <text x="24" y="537.5" font-size="11.3" font-weight="700" fill="#1a1a1a">★ Solfan 0.8B + sys prompt</text>
+    <text x="24" y="550.5" font-size="9.7" font-weight="700" fill="#1a1a1a">OURS — 0.8B open · gated zoom</text>
+    <path d="M212 530 H347.60 Q351.60 530 351.60 534 V544 Q351.60 548 347.60 548 H212 Z" fill="#008a17"/>
+    <text x="357.60" y="543" font-size="12" font-weight="700" fill="#1a1a1a">61.23</text>
+  </g>
+  <g>
+    <title>GUI-AIMA-3B single — 59.58% (open)</title>
+    <text x="24" y="579.5" font-size="11.3" font-weight="500" fill="#1a1a1a">GUI-AIMA-3B single</text>
+    <text x="24" y="592.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 3B · single pass</text>
+    <path d="M212 572 H343.84 Q347.84 572 347.84 576 V586 Q347.84 590 343.84 590 H212 Z" fill="#8a9bb0"/>
+    <text x="353.84" y="585" font-size="11.6" font-weight="600" fill="#1a1a1a">59.58</text>
+  </g>
+  <g>
+    <title>UI-Venus-1.5-2B official base — 57.75% (open)</title>
+    <text x="24" y="621.5" font-size="11.3" font-weight="500" fill="#1a1a1a">UI-Venus-1.5-2B official base</text>
+    <text x="24" y="634.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 2B · official prompt</text>
+    <path d="M212 614 H339.67 Q343.67 614 343.67 618 V628 Q343.67 632 339.67 632 H212 Z" fill="#8a9bb0"/>
+    <text x="349.67" y="627" font-size="11.6" font-weight="600" fill="#1a1a1a">57.75</text>
+  </g>
+  <g>
+    <title>UI-TARS-2B-SFT — 27.7% (open)</title>
+    <text x="24" y="663.5" font-size="11.3" font-weight="500" fill="#1a1a1a">UI-TARS-2B-SFT</text>
+    <text x="24" y="676.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 2B SFT</text>
+    <path d="M212 656 H271.16 Q275.16 656 275.16 660 V670 Q275.16 674 271.16 674 H212 Z" fill="#8a9bb0"/>
+    <text x="281.16" y="669" font-size="11.6" font-weight="600" fill="#1a1a1a">27.7</text>
+  </g>
+
+  <!-- Right panel: ScreenSpot-v2 -->
+  <text x="514" y="143" font-size="17.5" font-weight="700" fill="#1a1a1a">ScreenSpot-v2</text>
+  <text x="514" y="161.5" font-size="11.5" font-weight="400" fill="#1a1a1a">full split · n = 1,272</text>
+  <line x1="514" y1="171" x2="976" y2="171" stroke="#dfe5ec" stroke-width="1"/>
+
+  <!-- Right gridlines and axis -->
+  <line x1="747.6" y1="176" x2="747.6" y2="482" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="793.2" y1="176" x2="793.2" y2="482" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="838.8" y1="176" x2="838.8" y2="482" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="884.4" y1="176" x2="884.4" y2="482" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="930" y1="176" x2="930" y2="482" stroke="#e8ecf1" stroke-width="1"/>
+  <line x1="702" y1="176" x2="702" y2="482" stroke="#c6d0db" stroke-width="1.2"/>
+  <text x="702" y="496" font-size="10" text-anchor="middle" fill="#1a1a1a">0</text>
+  <text x="747.6" y="496" font-size="10" text-anchor="middle" fill="#1a1a1a">20</text>
+  <text x="793.2" y="496" font-size="10" text-anchor="middle" fill="#1a1a1a">40</text>
+  <text x="838.8" y="496" font-size="10" text-anchor="middle" fill="#1a1a1a">60</text>
+  <text x="884.4" y="496" font-size="10" text-anchor="middle" fill="#1a1a1a">80</text>
+  <text x="930" y="496" font-size="10" text-anchor="middle" fill="#1a1a1a">100</text>
+
+  <!-- Right highlight (ours) -->
+  <rect x="508" y="310" width="474" height="38" rx="8" fill="#edf6ff"/>
+  <rect x="509" y="313" width="3" height="32" rx="1.5" fill="#257de0"/>
+
+  <!-- Right rows -->
+  <g>
+    <title>UI-Venus-72B — 95.28% (open)</title>
+    <text x="514" y="201.5" font-size="11.3" font-weight="500" fill="#1a1a1a">UI-Venus-72B</text>
+    <text x="514" y="214.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 72B</text>
+    <path d="M702 194 H915.24 Q919.24 194 919.24 198 V208 Q919.24 212 915.24 212 H702 Z" fill="#8a9bb0"/>
+    <text x="925.24" y="207" font-size="11.6" font-weight="600" fill="#1a1a1a">95.28</text>
+  </g>
+  <g>
+    <title>duvo-eye-1 — 95.05% (open)</title>
+    <text x="514" y="243.5" font-size="11.3" font-weight="500" fill="#1a1a1a">duvo-eye-1</text>
+    <text x="514" y="256.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open</text>
+    <path d="M702 236 H914.71 Q918.71 236 918.71 240 V250 Q918.71 254 914.71 254 H702 Z" fill="#8a9bb0"/>
+    <text x="924.71" y="249" font-size="11.6" font-weight="600" fill="#1a1a1a">95.05</text>
+  </g>
+  <g>
+    <title>Holo2-30B-A3B — 94.89% (open)</title>
+    <text x="514" y="285.5" font-size="11.3" font-weight="500" fill="#1a1a1a">Holo2-30B-A3B</text>
+    <text x="514" y="298.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 30B-A3B</text>
+    <path d="M702 278 H914.35 Q918.35 278 918.35 282 V292 Q918.35 296 914.35 296 H702 Z" fill="#8a9bb0"/>
+    <text x="924.35" y="291" font-size="11.6" font-weight="600" fill="#1a1a1a">94.89</text>
+  </g>
+  <g>
+    <title>★ UI-Venus-1.5-2B + recipe — 93.95% (ours, open weights)</title>
+    <text x="514" y="327.5" font-size="11.3" font-weight="700" fill="#1a1a1a">★ UI-Venus-1.5-2B + recipe</text>
+    <text x="514" y="340.5" font-size="9.7" font-weight="700" fill="#1a1a1a">OURS — 2B open · 2× test-time cost</text>
+    <path d="M702 320 H912.21 Q916.21 320 916.21 324 V334 Q916.21 338 912.21 338 H702 Z" fill="#257de0"/>
+    <text x="922.21" y="333" font-size="12" font-weight="700" fill="#1a1a1a">93.95</text>
+  </g>
+  <g>
+    <title>HuzzleWorld-3B Zoom — 93.40% (closed weights)</title>
+    <text x="514" y="369.5" font-size="11.3" font-weight="500" fill="#1a1a1a">HuzzleWorld-3B Zoom (closed)</text>
+    <text x="514" y="382.5" font-size="9.7" font-weight="400" fill="#1a1a1a">closed weights · 3B</text>
+    <path d="M702 362 H910.95 Q914.95 362 914.95 366 V376 Q914.95 380 910.95 380 H702 Z" fill="#e89a55"/>
+    <text x="920.95" y="375" font-size="11.6" font-weight="600" fill="#1a1a1a">93.40</text>
+  </g>
+  <g>
+    <title>Holo1.5-3B — 91.66% (open; best prior open ≤3B row)</title>
+    <text x="514" y="411.5" font-size="11.3" font-weight="500" fill="#1a1a1a">Holo1.5-3B</text>
+    <text x="514" y="424.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 3B · best prior open ≤3B</text>
+    <path d="M702 404 H906.98 Q910.98 404 910.98 408 V418 Q910.98 422 906.98 422 H702 Z" fill="#8a9bb0"/>
+    <text x="916.98" y="417" font-size="11.6" font-weight="600" fill="#1a1a1a">91.66</text>
+  </g>
+  <g>
+    <title>ZonUI-3B — 86.56% (open)</title>
+    <text x="514" y="453.5" font-size="11.3" font-weight="500" fill="#1a1a1a">ZonUI-3B</text>
+    <text x="514" y="466.5" font-size="9.7" font-weight="400" fill="#1a1a1a">open · 3B</text>
+    <path d="M702 446 H895.36 Q899.36 446 899.36 450 V460 Q899.36 464 895.36 464 H702 Z" fill="#8a9bb0"/>
+    <text x="905.36" y="459" font-size="11.6" font-weight="600" fill="#1a1a1a">86.56</text>
+  </g>
+
+  <!-- Reading notes card -->
+  <rect x="514" y="518" width="462" height="174" rx="10" fill="#f8fafc" stroke="#e0e6ee" stroke-width="1.1"/>
+  <text x="530" y="545" font-size="12.5" font-weight="700" fill="#1a1a1a">What stands out</text>
+  <text x="530" y="568" font-size="10.6" fill="#1a1a1a">• Best open ≤3B row on both boards: #6 on SS-Pro, #4 on SSv2.</text>
+  <text x="530" y="587" font-size="10.6" fill="#1a1a1a">• Among ≤3B rows on SS-Pro, only two closed HuzzleWorld rows sit higher:</text>
+  <text x="530" y="605" font-size="10.6" fill="#1a1a1a">  HuzzleWorld-3B (72.42) and HuzzleWorld-2B (70.84).</text>
+  <text x="530" y="628" font-size="10.6" fill="#1a1a1a">• On SSv2, our 93.95 is 0.94 pp behind #3 Holo2-30B-A3B.</text>
+  <text x="530" y="652" font-size="10.2" fill="#1a1a1a"><tspan font-weight="700">Caveats:</tspan> self-reported; thresholds tuned in-sample on the same full splits;</text>
+  <text x="530" y="670" font-size="10.2" fill="#1a1a1a">zoom adds a second forward pass (≈2× test-time cost).</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="724" x2="976" y2="724" stroke="#e2e7ee" stroke-width="1"/>
+  <text x="24" y="745" font-size="10.4" fill="#1a1a1a">Source: official leaderboard snapshot 2026-12-21. Bars are zero-based (0–100%); full-split accuracy (%), self-reported and not official-board verified.</text>
+  <text x="24" y="762" font-size="10.4" fill="#1a1a1a">Thresholds were tuned in-sample on the same full splits; the zoom pass adds a second forward pass (≈2× test-time cost). Closed-weight rows are marked (closed).</text>
+</svg>

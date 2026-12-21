@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this recipe or the numbers in this repository, please cite it as below."
+title: "skydive-grounder: a 2B open-weight GUI grounding recipe"
+type: software
+authors:
+  - alias: "a2783187493-boop"
+version: 1.0.0
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/a2783187493-boop/skydive-grounder"
+abstract: >-
+  An inference-time recipe (two-pass zoom, winner-stays log-probability arbitration,
+  refusal retry) that brings an open-weight 2B GUI grounder (UI-Venus-1.5-2B, Apache-2.0)
+  to 67.68% ScreenSpot-Pro full (1,581) and 93.95% ScreenSpot-v2 full (1,272),
+  plus a gated-zoom companion on the 0.8B Solfan v1 (61.23% ScreenSpot-Pro full).
+keywords:
+  - gui-grounding
+  - screenspot-pro
+  - screenspot-v2
+  - vision-language-model
+  - computer-use
+preferred-citation:
+  type: software
+  title: "skydive-grounder"
+  authors:
+    - alias: "a2783187493-boop"
+  year: 2026

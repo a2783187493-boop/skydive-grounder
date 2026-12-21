@@ -1,0 +1,54 @@
+{
+ "model": "Solfan v1 (Holo-3.1-0.8B-v1 + Holo deploy system prompt)",
+ "base_model": "Solfanbtc/Holo-3.1-0.8B-v1",
+ "license": "Apache-2.0",
+ "params": "0.8B",
+ "protocol": "greedy; deploy system prompt; confidence-gated zoom (zoom only if mean token logprob < lp_thresh)",
+ "screenspot_pro_full": {
+  "n": 1581,
+  "zoom_ratio": 0.4,
+  "lp_thresh": -0.2,
+  "single": 0.5345,
+  "gated": 0.6123,
+  "zoomed_frac": 0.9026,
+  "by_ui_type": {
+   "icon": {
+    "single": 0.2864,
+    "gated": 0.3791
+   },
+   "text": {
+    "single": 0.6878,
+    "gated": 0.7564
+   }
+  }
+ },
+ "screenspot_v2_full": {
+  "n": 1272,
+  "zoom_ratio": 0.5,
+  "lp_thresh": -0.35,
+  "single": 0.9151,
+  "gated": 0.9143,
+  "zoomed_frac": 0.3608,
+  "single_by_split": {
+   "desktop": 0.9551,
+   "mobile": 0.9162,
+   "web": 0.8833
+  },
+  "gated_by_split": {
+   "desktop": 0.9611,
+   "mobile": 0.9002,
+   "web": 0.8947
+  }
+ },
+ "screenspot_v2_full_split_aware_gating": 0.9245,
+ "screenspot_v2_desktop_334": {
+  "single": 0.9551,
+  "gated": 0.9611
+ },
+ "pointerbench_pro_500": {
+  "single": 0.57,
+  "gated": 0.618,
+  "lp_thresh": -0.35,
+  "zoom_ratio": 0.5
+ }
+}

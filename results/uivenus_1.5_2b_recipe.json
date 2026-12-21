@@ -1,0 +1,84 @@
+{
+ "model": "UI-Venus-1.5-2B + skydive recipe",
+ "base_model": "inclusionAI/UI-Venus-1.5-2B",
+ "license": "Apache-2.0",
+ "params": "2B",
+ "recipe": {
+  "pass1": "full image, official UI-Venus prompt (greedy, 0-1000 coords), record point xy1 + mean token logprob lp1",
+  "pass2_zoom": "crop centered at xy1, size 0.40*W x 0.40*H (clamped), upscale to (W,H) LANCZOS, same prompt -> xy2 (local->global) + lp2",
+  "winner_stays": "accept pass2 iff lp2 - lp1 > -0.10",
+  "refusal_retry": "if pass1 is infeasible ([-1,-1]) re-ask with force prompt: 'The target is visible in the image. ...'"
+ },
+ "screenspot_pro_full": {
+  "n": 1581,
+  "zoom_ratio": 0.4,
+  "ws_delta": -0.1,
+  "single": 0.5876,
+  "single_plus_refusal_retry": 0.592,
+  "pass2_only": 0.66,
+  "ws": 0.6724,
+  "ws_plus_refusal_retry": 0.6768,
+  "refusal_items": 18,
+  "refusal_recovered": 7,
+  "ws_grid": {
+   "-0.30": [
+    0.6641,
+    0.6686
+   ],
+   "-0.20": [
+    0.6641,
+    0.6686
+   ],
+   "-0.15": [
+    0.6667,
+    0.6711
+   ],
+   "-0.12": [
+    0.6692,
+    0.6736
+   ],
+   "-0.10": [
+    0.6724,
+    0.6768
+   ],
+   "-0.08": [
+    0.6724,
+    0.6768
+   ],
+   "-0.06": [
+    0.6686,
+    0.673
+   ],
+   "-0.05": [
+    0.666,
+    0.6705
+   ],
+   "-0.02": [
+    0.6622,
+    0.6667
+   ],
+   "0.00": [
+    0.6559,
+    0.6603
+   ],
+   "0.02": [
+    0.6528,
+    0.6572
+   ],
+   "0.05": [
+    0.649,
+    0.6534
+   ],
+   "_legend": "[ws_only, ws_plus_refusal_retry] as fraction; split from calib_full/uivenus_deploy_combo_report.md"
+  }
+ },
+ "screenspot_v2_full": {
+  "n": 1272,
+  "single": 0.934,
+  "single_plus_refusal_retry": 0.9395,
+  "note": "no zoom on ScreenSpot-v2; refusal-retry recovers 7/8",
+  "refusal_items": 8,
+  "refusal_recovered": 7
+ },
+ "pointerbench_pro_500_single": 0.626
+}
