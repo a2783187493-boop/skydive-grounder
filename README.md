@@ -159,6 +159,7 @@ skydive-grounder/
 ```
 
 Companion repos:
+- **[skydive-lite](https://github.com/a2783187493-boop/skydive-lite)** — the umbrella repo: the full open-source stack (8 repos, architecture, status).
 - **[skydive-peek](https://github.com/a2783187493-boop/skydive-peek)** — the macOS streaming GUI-agent loop
   (perception daemon · AX-first · ~60–125 ms see→click).
 - **[gui-style-drift](https://github.com/a2783187493-boop/gui-style-drift)** — dataset measuring how
