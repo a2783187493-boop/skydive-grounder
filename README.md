@@ -5,13 +5,15 @@
 [![ScreenSpot-Pro](https://img.shields.io/badge/ScreenSpot--Pro%20full-67.68%25-2563eb.svg)](#headline-results)
 [![ScreenSpot-v2](https://img.shields.io/badge/ScreenSpot--v2%20full-93.95%25-16a34a.svg)](#headline-results)
 
-**A 2B open-weight GUI grounder recipe that hits 67.68% on ScreenSpot-Pro (full 1,581) and 93.95% on ScreenSpot-v2 (full 1,272) — with no fine-tuning.**
+**A 2B open-weight GUI grounder recipe — self-reported 67.68% on ScreenSpot-Pro (full 1,581, gated/2-pass, threshold chosen on the same split) and 93.95% on ScreenSpot-v2 (full 1,272), not submitted to official boards.**
 
 Two forward passes at inference (full image → zoom crop) plus two cheap decision rules
 (log-probability *winner-stays* arbitration and a *refusal retry*). Base model:
 [`inclusionAI/UI-Venus-1.5-2B`](https://huggingface.co/inclusionAI/UI-Venus-1.5-2B) (Apache-2.0).
 A gated-zoom companion recipe on the 0.8B **Solfan v1** ([`Solfanbtc/Holo-3.1-0.8B-v1`](https://huggingface.co/Solfanbtc/Holo-3.1-0.8B-v1))
 reaches **61.23%** ScreenSpot-Pro full at 0.8B.
+
+> **Honest status (2026-12-22):** 67.68 / 93.95 / 61.23 are **self-reported, best-config numbers selected on the same full splits**; there is no third-party reproduction and no official leaderboard submission. Under a fixed deployment-protocol (longest-side ≤1920, single pass) numbers are lower: UI-Venus-2B 46.81% SS-Pro, Solfan 0.8B 40.67% SS-Pro / 46.70% Atypical / 44.40% PointerBench-orig. Atypical/PointerBench results are report-only. Do not cite these as SOTA without the protocol context.
 
 ![demo](demo/demo.gif)
 
@@ -38,9 +40,8 @@ Plus: on PointerBench Pro (500) the 0.8B Solfan recipe scores **.618 gated** (.5
   Our 2B recipe scores **67.68% (+4.9 pp)** and also passes the closed HuzzleWorld-1B (63.50).
   It is still behind the biggest entries: GAMA-27B-LoRA (71.73 single / 78.05 Zoom50),
   closed HuzzleWorld 2B/3B (70.84 / 72.42), and the DVB-Fovea cascade (80.52).
-- **ScreenSpot-v2 full (official board)** — our 93.95% is the best ≤3B entry we are aware of (closed models included),
-  ~4th overall behind three 30B–72B-class rows (95.28 / 95.05 / 94.89).
-- **At 0.8B**: Solfan v1 scores 61.23%, essentially at the level of the best open 2B row (62.81%) with 1/2.5 the parameters.
+- **ScreenSpot-v2 full** — our self-reported 93.95% (same-split self-eval, not an official board row) would be near the top of published ≤3B rows; treat as a research result, not an official rank.
+- **At 0.8B**: Solfan v1 self-reported 61.23% gated; deployment-protocol side1920 single-pass is lower (40.67% SS-Pro, 46.70% Atypical).
 
 > Leaderboard rows are as captured by our automated frontier rescan on 2026-12-21 (ScreenSpot-Pro raw sha `2b0453fe6e42` / 101 rows; ScreenSpot-v2 raw sha `aed5956451d9` / 31 rows) — see [`results/leaderboard_snapshot_2026-12-21.json`](results/leaderboard_snapshot_2026-12-21.json). Official rows are as published by the boards; our rows are self-reported.
 
