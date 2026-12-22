@@ -1,0 +1,638 @@
+{
+ "model": "Solfan-v1 (Holo-3.1-0.8B)",
+ "dataset": "ScreenSpot-Pro full 1,581 (side1920 protocol)",
+ "protocol": "live HTTP :8790 mode=gated (server zoom ratio 0.5, lp_thresh -0.35, PACE winner-stays lp2>lp1; final x_norm/y_norm judged), holo system prompt, client-side resize longest-side<=1920, PNG b64, point-in-bbox; resume-safe",
+ "n": 1581,
+ "hit": 819,
+ "acc_pct": 51.8,
+ "wilson_95_ci_pct": [
+  49.34,
+  54.26
+ ],
+ "unparse": 0,
+ "model_abstain": 0,
+ "technical_unparse": 0,
+ "err": 0,
+ "mean_ms": 2357.8,
+ "p50_ms": 2701,
+ "p95_ms": 3073,
+ "max_ms": 5538,
+ "mean_prompt_tokens": null,
+ "gated_desc": {
+  "zoomed_n": 1056,
+  "zoomed_frac": 0.6679,
+  "adopted_zoom_n": 811,
+  "adopted_frac": 0.513,
+  "pass1_only_ok": 643,
+  "pass1_only_acc_pct": 40.67,
+  "rescued_vs_pass1": 196,
+  "broken_vs_pass1": 20,
+  "delta_vs_pass1_pp": 11.13,
+  "pass2_calls_per_1000": 667.9
+ },
+ "by_ui_type": {
+  "text": {
+   "n": 977,
+   "hit": 629,
+   "acc_pct": 64.38,
+   "wilson_95_ci_pct": [
+    61.33,
+    67.32
+   ],
+   "parsed": 977
+  },
+  "icon": {
+   "n": 604,
+   "hit": 190,
+   "acc_pct": 31.46,
+   "wilson_95_ci_pct": [
+    27.88,
+    35.27
+   ],
+   "parsed": 604
+  }
+ },
+ "by_platform": {
+  "windows": {
+   "n": 927,
+   "hit": 435,
+   "acc_pct": 46.93,
+   "wilson_95_ci_pct": [
+    43.73,
+    50.14
+   ],
+   "parsed": 927
+  },
+  "macos": {
+   "n": 604,
+   "hit": 357,
+   "acc_pct": 59.11,
+   "wilson_95_ci_pct": [
+    55.14,
+    62.96
+   ],
+   "parsed": 604
+  },
+  "linux": {
+   "n": 50,
+   "hit": 27,
+   "acc_pct": 54.0,
+   "wilson_95_ci_pct": [
+    40.4,
+    67.03
+   ],
+   "parsed": 50
+  }
+ },
+ "by_group": {
+  "Creative": {
+   "n": 341,
+   "hit": 160,
+   "acc_pct": 46.92,
+   "wilson_95_ci_pct": [
+    41.69,
+    52.22
+   ],
+   "parsed": 341
+  },
+  "Dev": {
+   "n": 299,
+   "hit": 147,
+   "acc_pct": 49.16,
+   "wilson_95_ci_pct": [
+    43.54,
+    54.81
+   ],
+   "parsed": 299
+  },
+  "CAD": {
+   "n": 261,
+   "hit": 96,
+   "acc_pct": 36.78,
+   "wilson_95_ci_pct": [
+    31.16,
+    42.78
+   ],
+   "parsed": 261
+  },
+  "Scientific": {
+   "n": 254,
+   "hit": 147,
+   "acc_pct": 57.87,
+   "wilson_95_ci_pct": [
+    51.73,
+    63.78
+   ],
+   "parsed": 254
+  },
+  "Office": {
+   "n": 230,
+   "hit": 170,
+   "acc_pct": 73.91,
+   "wilson_95_ci_pct": [
+    67.88,
+    79.16
+   ],
+   "parsed": 230
+  },
+  "OS": {
+   "n": 196,
+   "hit": 99,
+   "acc_pct": 50.51,
+   "wilson_95_ci_pct": [
+    43.57,
+    57.43
+   ],
+   "parsed": 196
+  }
+ },
+ "by_application": {
+  "matlab": {
+   "n": 93,
+   "hit": 69,
+   "acc_pct": 74.19,
+   "wilson_95_ci_pct": [
+    64.47,
+    82.0
+   ],
+   "parsed": 93
+  },
+  "word": {
+   "n": 84,
+   "hit": 69,
+   "acc_pct": 82.14,
+   "wilson_95_ci_pct": [
+    72.61,
+    88.87
+   ],
+   "parsed": 84
+  },
+  "powerpoint": {
+   "n": 82,
+   "hit": 61,
+   "acc_pct": 74.39,
+   "wilson_95_ci_pct": [
+    64.0,
+    82.6
+   ],
+   "parsed": 82
+  },
+  "windows_common": {
+   "n": 81,
+   "hit": 40,
+   "acc_pct": 49.38,
+   "wilson_95_ci_pct": [
+    38.77,
+    60.05
+   ],
+   "parsed": 81
+  },
+  "android_studio": {
+   "n": 80,
+   "hit": 31,
+   "acc_pct": 38.75,
+   "wilson_95_ci_pct": [
+    28.82,
+    49.71
+   ],
+   "parsed": 80
+  },
+  "vivado": {
+   "n": 80,
+   "hit": 51,
+   "acc_pct": 63.75,
+   "wilson_95_ci_pct": [
+    52.81,
+    73.43
+   ],
+   "parsed": 80
+  },
+  "pycharm": {
+   "n": 78,
+   "hit": 32,
+   "acc_pct": 41.03,
+   "wilson_95_ci_pct": [
+    30.78,
+    52.11
+   ],
+   "parsed": 78
+  },
+  "solidworks": {
+   "n": 77,
+   "hit": 17,
+   "acc_pct": 22.08,
+   "wilson_95_ci_pct": [
+    14.27,
+    32.54
+   ],
+   "parsed": 77
+  },
+  "blender": {
+   "n": 71,
+   "hit": 34,
+   "acc_pct": 47.89,
+   "wilson_95_ci_pct": [
+    36.68,
+    59.31
+   ],
+   "parsed": 71
+  },
+  "inventor": {
+   "n": 70,
+   "hit": 20,
+   "acc_pct": 28.57,
+   "wilson_95_ci_pct": [
+    19.32,
+    40.05
+   ],
+   "parsed": 70
+  },
+  "macos_common": {
+   "n": 65,
+   "hit": 32,
+   "acc_pct": 49.23,
+   "wilson_95_ci_pct": [
+    37.46,
+    61.08
+   ],
+   "parsed": 65
+  },
+  "excel": {
+   "n": 64,
+   "hit": 40,
+   "acc_pct": 62.5,
+   "wilson_95_ci_pct": [
+    50.25,
+    73.33
+   ],
+   "parsed": 64
+  },
+  "origin": {
+   "n": 62,
+   "hit": 17,
+   "acc_pct": 27.42,
+   "wilson_95_ci_pct": [
+    17.88,
+    39.59
+   ],
+   "parsed": 62
+  },
+  "fruitloops": {
+   "n": 57,
+   "hit": 20,
+   "acc_pct": 35.09,
+   "wilson_95_ci_pct": [
+    24.0,
+    48.06
+   ],
+   "parsed": 57
+  },
+  "vscode": {
+   "n": 55,
+   "hit": 34,
+   "acc_pct": 61.82,
+   "wilson_95_ci_pct": [
+    48.61,
+    73.48
+   ],
+   "parsed": 55
+  },
+  "premiere": {
+   "n": 52,
+   "hit": 26,
+   "acc_pct": 50.0,
+   "wilson_95_ci_pct": [
+    36.89,
+    63.11
+   ],
+   "parsed": 52
+  },
+  "photoshop": {
+   "n": 51,
+   "hit": 23,
+   "acc_pct": 45.1,
+   "wilson_95_ci_pct": [
+    32.27,
+    58.62
+   ],
+   "parsed": 51
+  },
+  "eviews": {
+   "n": 50,
+   "hit": 41,
+   "acc_pct": 82.0,
+   "wilson_95_ci_pct": [
+    69.2,
+    90.23
+   ],
+   "parsed": 50
+  },
+  "linux_common": {
+   "n": 50,
+   "hit": 27,
+   "acc_pct": 54.0,
+   "wilson_95_ci_pct": [
+    40.4,
+    67.03
+   ],
+   "parsed": 50
+  },
+  "stata": {
+   "n": 49,
+   "hit": 20,
+   "acc_pct": 40.82,
+   "wilson_95_ci_pct": [
+    28.22,
+    54.75
+   ],
+   "parsed": 49
+  },
+  "quartus": {
+   "n": 45,
+   "hit": 22,
+   "acc_pct": 48.89,
+   "wilson_95_ci_pct": [
+    34.96,
+    63.0
+   ],
+   "parsed": 45
+  },
+  "davinci": {
+   "n": 44,
+   "hit": 22,
+   "acc_pct": 50.0,
+   "wilson_95_ci_pct": [
+    35.83,
+    64.17
+   ],
+   "parsed": 44
+  },
+  "vmware": {
+   "n": 41,
+   "hit": 28,
+   "acc_pct": 68.29,
+   "wilson_95_ci_pct": [
+    53.02,
+    80.44
+   ],
+   "parsed": 41
+  },
+  "unreal_engine": {
+   "n": 35,
+   "hit": 27,
+   "acc_pct": 77.14,
+   "wilson_95_ci_pct": [
+    60.98,
+    87.93
+   ],
+   "parsed": 35
+  },
+  "autocad": {
+   "n": 34,
+   "hit": 8,
+   "acc_pct": 23.53,
+   "wilson_95_ci_pct": [
+    12.44,
+    40.0
+   ],
+   "parsed": 34
+  },
+  "illustrator": {
+   "n": 31,
+   "hit": 8,
+   "acc_pct": 25.81,
+   "wilson_95_ci_pct": [
+    13.7,
+    43.25
+   ],
+   "parsed": 31
+  }
+ },
+ "checks": {
+  "n_ge_1500": true,
+  "validity_err_le_1pct": true,
+  "validity_technical_unparse_le_2pct": true,
+  "throughput_mean_le_20s": true,
+  "smoke_mean_le_20s": true
+ },
+ "paired_vs_single": {
+  "overall": {
+   "n": 1581,
+   "solfan_acc": 0.518,
+   "uiv_acc": 0.4067,
+   "delta_pp": 11.13,
+   "b_solfan_hit_uiv_miss": 196,
+   "c_solfan_miss_uiv_hit": 20,
+   "mcnemar_exact_p": 0.0,
+   "boot_ci95_pp": [
+    9.42,
+    12.9
+   ],
+   "ci_excludes_0": true
+  },
+  "by_ui_type": {
+   "icon": {
+    "n": 604,
+    "solfan_acc": 0.3146,
+    "uiv_acc": 0.1887,
+    "delta_pp": 12.58,
+    "b_solfan_hit_uiv_miss": 84,
+    "c_solfan_miss_uiv_hit": 8,
+    "mcnemar_exact_p": 0.0,
+    "boot_ci95_pp": [
+     9.77,
+     15.56
+    ],
+    "ci_excludes_0": true
+   },
+   "text": {
+    "n": 977,
+    "solfan_acc": 0.6438,
+    "uiv_acc": 0.5415,
+    "delta_pp": 10.24,
+    "b_solfan_hit_uiv_miss": 112,
+    "c_solfan_miss_uiv_hit": 12,
+    "mcnemar_exact_p": 0.0,
+    "boot_ci95_pp": [
+     7.98,
+     12.38
+    ],
+    "ci_excludes_0": true
+   }
+  },
+  "by_platform": {
+   "linux": {
+    "n": 50,
+    "solfan_acc": 0.54,
+    "uiv_acc": 0.36,
+    "delta_pp": 18.0,
+    "b_solfan_hit_uiv_miss": 12,
+    "c_solfan_miss_uiv_hit": 3,
+    "mcnemar_exact_p": 0.035156,
+    "boot_ci95_pp": [
+     4.0,
+     32.0
+    ],
+    "ci_excludes_0": true
+   },
+   "macos": {
+    "n": 604,
+    "solfan_acc": 0.5911,
+    "uiv_acc": 0.4983,
+    "delta_pp": 9.27,
+    "b_solfan_hit_uiv_miss": 62,
+    "c_solfan_miss_uiv_hit": 6,
+    "mcnemar_exact_p": 0.0,
+    "boot_ci95_pp": [
+     6.62,
+     11.92
+    ],
+    "ci_excludes_0": true
+   },
+   "windows": {
+    "n": 927,
+    "solfan_acc": 0.4693,
+    "uiv_acc": 0.3495,
+    "delta_pp": 11.97,
+    "b_solfan_hit_uiv_miss": 122,
+    "c_solfan_miss_uiv_hit": 11,
+    "mcnemar_exact_p": 0.0,
+    "boot_ci95_pp": [
+     9.71,
+     14.35
+    ],
+    "ci_excludes_0": true
+   }
+  },
+  "single_source": "~/claude-code/scratch/strelka_probe/sspro_full1581_side1920_solfan_http.jsonl"
+ },
+ "paired_vs_uiv": {
+  "overall": {
+   "n": 1581,
+   "solfan_acc": 0.518,
+   "uiv_acc": 0.4681,
+   "delta_pp": 5.0,
+   "b_solfan_hit_uiv_miss": 224,
+   "c_solfan_miss_uiv_hit": 145,
+   "mcnemar_exact_p": 4.6e-05,
+   "boot_ci95_pp": [
+    2.78,
+    7.46
+   ],
+   "ci_excludes_0": true
+  },
+  "by_ui_type": {
+   "icon": {
+    "n": 604,
+    "solfan_acc": 0.3146,
+    "uiv_acc": 0.2947,
+    "delta_pp": 1.99,
+    "b_solfan_hit_uiv_miss": 75,
+    "c_solfan_miss_uiv_hit": 63,
+    "mcnemar_exact_p": 0.349115,
+    "boot_ci95_pp": [
+     -1.82,
+     5.79
+    ],
+    "ci_excludes_0": false
+   },
+   "text": {
+    "n": 977,
+    "solfan_acc": 0.6438,
+    "uiv_acc": 0.5752,
+    "delta_pp": 6.86,
+    "b_solfan_hit_uiv_miss": 149,
+    "c_solfan_miss_uiv_hit": 82,
+    "mcnemar_exact_p": 1.2e-05,
+    "boot_ci95_pp": [
+     3.99,
+     10.03
+    ],
+    "ci_excludes_0": true
+   }
+  },
+  "by_platform": {
+   "linux": {
+    "n": 50,
+    "solfan_acc": 0.54,
+    "uiv_acc": 0.46,
+    "delta_pp": 8.0,
+    "b_solfan_hit_uiv_miss": 12,
+    "c_solfan_miss_uiv_hit": 8,
+    "mcnemar_exact_p": 0.503445,
+    "boot_ci95_pp": [
+     -8.0,
+     26.0
+    ],
+    "ci_excludes_0": false
+   },
+   "macos": {
+    "n": 604,
+    "solfan_acc": 0.5911,
+    "uiv_acc": 0.5695,
+    "delta_pp": 2.15,
+    "b_solfan_hit_uiv_miss": 82,
+    "c_solfan_miss_uiv_hit": 69,
+    "mcnemar_exact_p": 0.328809,
+    "boot_ci95_pp": [
+     -1.99,
+     6.13
+    ],
+    "ci_excludes_0": false
+   },
+   "windows": {
+    "n": 927,
+    "solfan_acc": 0.4693,
+    "uiv_acc": 0.4024,
+    "delta_pp": 6.69,
+    "b_solfan_hit_uiv_miss": 130,
+    "c_solfan_miss_uiv_hit": 68,
+    "mcnemar_exact_p": 1.2e-05,
+    "boot_ci95_pp": [
+     3.67,
+     9.6
+    ],
+    "ci_excludes_0": true
+   }
+  },
+  "uiv_source": "~/claude-code/scratch/strelka_probe/sspro_full1581_side1920_uiv_http.jsonl"
+ },
+ "cross_protocol_caveat": "side1920 resize protocol is NOT directly comparable to native-4K / vLLM native (solfan single 53.45 / gated 61.23) or leaderboard single 57.75; smoke gate <=20s/item; gated-vs-single here is same-protocol (resize+prompt+judging identical, mode only).",
+ "smoke": {
+  "model": "Solfan-v1 (Holo-3.1-0.8B)",
+  "endpoint": "http://127.0.0.1:8790/ground",
+  "mode": "gated",
+  "protocol": "holo system prompt, mode=gated (gated: server zoom ratio 0.5, lp_thresh -0.35, PACE winner-stays lp2>lp1; final x_norm/y_norm judged), client-side resize longest-side<=1920 (image_b64), point-in-bbox; live HTTP :8790",
+  "dataset": "ScreenSpot-Pro full 1,581 (limit=8)",
+  "side": 1920,
+  "n": 8,
+  "hit": 3,
+  "acc": 0.375,
+  "acc_pct": 37.5,
+  "unparse": 0,
+  "err": 0,
+  "mean_ms": 2292.5,
+  "gated_desc": {
+   "zoomed_n": 4,
+   "zoomed_frac": 0.5,
+   "adopted_zoom_n": 4,
+   "adopted_frac": 0.5,
+   "pass1_only_ok": 1,
+   "pass1_only_acc_pct": 12.5,
+   "gated_vs_pass1_rescued": 2,
+   "gated_vs_pass1_broken": 0,
+   "gated_vs_pass1_delta_pp": 25.0
+  },
+  "elapsed_s": 21.1,
+  "paused": 0,
+  "max_gpu_util": 13,
+  "early_abort": false,
+  "baseline_ref": {
+   "solfan_5090_vllm_native_single_pct": 53.45,
+   "solfan_5090_vllm_native_gated_pct": 61.23,
+   "solfan_5070a_side1920_single_pct": 40.67,
+   "uiv_5070a_side1920_pct": 46.81,
+   "note": "resized protocol is NOT directly comparable to native/vLLM or leaderboard"
+  }
+ }
+}

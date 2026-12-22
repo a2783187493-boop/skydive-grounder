@@ -13,7 +13,7 @@ Two forward passes at inference (full image → zoom crop) plus two cheap decisi
 A gated-zoom companion recipe on the 0.8B **Solfan v1** ([`Solfanbtc/Holo-3.1-0.8B-v1`](https://huggingface.co/Solfanbtc/Holo-3.1-0.8B-v1))
 reaches **61.23%** ScreenSpot-Pro full at 0.8B.
 
-> **Honest status (2026-12-22):** 67.68 / 93.95 / 61.23 are **self-reported, best-config numbers selected on the same full splits**; there is no third-party reproduction and no official leaderboard submission. Under a fixed deployment-protocol (longest-side ≤1920, single pass) numbers are lower: UI-Venus-2B 46.81% SS-Pro, Solfan 0.8B 40.67% SS-Pro / 46.70% Atypical / 44.40% PointerBench-orig. Atypical/PointerBench results are report-only. Do not cite these as SOTA without the protocol context.
+> **Honest status (2026-12-22):** 67.68 / 93.95 / 61.23 are **self-reported, best-config numbers selected on the same full splits**; there is no third-party reproduction and no official leaderboard submission. Under a fixed deployment-protocol (longest-side ≤1920) numbers are lower: UI-Venus-2B single 46.81% SS-Pro; Solfan 0.8B single 40.67% → **gated 51.80%** SS-Pro (819/1581, Wilson 49.34–54.26, err=0; paired +11.13pp vs single, +5.00pp vs UIV-2B single p=4.6e-5; mean 2.36 s/item), 46.70% Atypical / 44.40% PointerBench-orig. Atypical/PointerBench results are report-only, and side1920 ≠ native-4K ≠ leaderboard. Do not cite these as SOTA without the protocol context.
 
 ![demo](demo/demo.gif)
 
@@ -29,6 +29,7 @@ Full splits, greedy decoding, single model, self-evaluated (not submitted to the
 | UI-Venus-1.5-2B, single pass (our run) | 2B | 58.76% | 93.40% |
 | UI-Venus-1.5-2B, official leaderboard base row | 2B | 57.75% | — |
 | **Solfan v1 0.8B** (Holo-3.1-0.8B-v1 + Holo sys prompt, gated zoom) | 0.8B | **61.23%** | 91.51% single · desktop **96.11%** gated |
+| Solfan v1 0.8B — deployment protocol side≤1920, gated | 0.8B | **51.80%** (819/1581, CI 49.34–54.26; vs UIV-2B single 46.81% +5.0pp paired p=4.6e-5) | — |
 
 Plus: on PointerBench Pro (500) the 0.8B Solfan recipe scores **.618 gated** (.570 single); UI-Venus-2B single-pass scores **.626**.
 
@@ -41,7 +42,7 @@ Plus: on PointerBench Pro (500) the 0.8B Solfan recipe scores **.618 gated** (.5
   It is still behind the biggest entries: GAMA-27B-LoRA (71.73 single / 78.05 Zoom50),
   closed HuzzleWorld 2B/3B (70.84 / 72.42), and the DVB-Fovea cascade (80.52).
 - **ScreenSpot-v2 full** — our self-reported 93.95% (same-split self-eval, not an official board row) would be near the top of published ≤3B rows; treat as a research result, not an official rank.
-- **At 0.8B**: Solfan v1 self-reported 61.23% gated; deployment-protocol side1920 single-pass is lower (40.67% SS-Pro, 46.70% Atypical).
+- **At 0.8B**: Solfan v1 self-reported 61.23% gated (native/vLLM 4K, own protocol); under the fixed deployment protocol side1920 gated is **51.80%** SS-Pro (vs 40.67% single, +11.13pp; vs UI-Venus-2B single 46.81%, +5.00pp paired p=4.6e-5) and side1920 single is 46.70% Atypical. Side1920 is not directly comparable to native-4K or leaderboard rows.
 
 > Leaderboard rows are as captured by our automated frontier rescan on 2026-12-21 (ScreenSpot-Pro raw sha `2b0453fe6e42` / 101 rows; ScreenSpot-v2 raw sha `aed5956451d9` / 31 rows) — see [`results/leaderboard_snapshot_2026-12-21.json`](results/leaderboard_snapshot_2026-12-21.json). Official rows are as published by the boards; our rows are self-reported.
 
@@ -117,6 +118,14 @@ threshold, re-ask on a zoomed crop of ratio `zoom_ratio` and map the point back.
 
 ScreenSpot-Pro by UI type (gated): icon 28.64 → 37.91, text 68.78 → 75.64.
 ScreenSpot-v2 splits (single): desktop 95.51 / mobile 91.62 / web 88.33.
+
+**Deployment-protocol side≤1920, gated (2026-12-22):** ScreenSpot-Pro full 1,581 **819/1581 = 51.80%**
+(Wilson 49.34–54.26; err=0, technical_unparse=0; mean 2.36 s/item, p95 3.07 s); pass-1-only 40.67%,
+zoomed 66.8%, adopted zoom 51.3%, rescued +196 / broken −20 vs pass-1. Paired vs same-protocol single
+(40.67%): **+11.13pp** (bootstrap CI 9.42–12.90, p≈0); paired vs UI-Venus-2B side1920 single (46.81%):
+**+5.00pp** (CI 2.78–7.46, McNemar p=4.6e-5). Self-reported, single run, single-machine; side1920 is
+not comparable to native-4K/leaderboard. See `docs/SOLFAN_SSPRO_SIDE1920_GATED_VERDICT.md` and
+`results/solfan_sspro_side1920_gated_summary.json`.
 
 ## Reproduce
 
